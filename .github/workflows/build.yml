@@ -1,0 +1,46 @@
+
+name: VSUnlock40 Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Theos
+        uses: Randomblock1/theos-action@v1
+
+      - name: Build dylib
+        run: |
+          make clean
+          make package FINALPACKAGE=1
+
+      - name: Collect output
+        run: |
+          mkdir -p dist
+
+          find . -type f \
+            -name "VSUnlock40.dylib" \
+            -not -path "./.git/*" \
+            -exec cp {} dist/ \;
+
+          cp packages/*.deb dist/ 2>/dev/null || true
+
+          ls -lah dist/
+
+          test -f dist/VSUnlock40.dylib
+
+      - name: Upload VSUnlock40
+        uses: actions/upload-artifact@v4
+        with:
+          name: VSUnlock40-iPhone6s-arm64
+          path: dist/
+          if-no-files-found: error
