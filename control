@@ -1,0 +1,9 @@
+
+Package: com.example.vsunlock40
+Name: VSUnlock40
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: VSUnlock40 Objective-C runtime diagnostic library
+Maintainer: Developer
+Author: Developer
+Section: Tweaks
